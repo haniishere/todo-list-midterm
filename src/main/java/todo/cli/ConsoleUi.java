@@ -2,6 +2,7 @@ package todo.cli;
 
 import todo.application.*;
 import todo.domain.*;
+import todo.application.repository.DataAccessException;
 import java.io.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -105,6 +106,7 @@ public final class ConsoleUi {
                     default -> out.println("Invalid choice.");
                 }
             } catch (RuleViolation e) { out.println(e.getMessage()); }
+              catch (DataAccessException e) { out.println("Data access error. Operation not completed."); }
               catch (NoSuchElementException e) { return; }
         }
     }

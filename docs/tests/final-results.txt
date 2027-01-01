@@ -1,0 +1,14 @@
+US01 PASS
+US02 PASS
+US03 PASS
+US04 PASS
+US05 PASS
+US06 PASS
+US07 PASS
+US08 PASS
+US09 PASS
+US10 PASS
+US11 PASS
+US12 PASS
+Shared ownership, validation, and CLI checks PASS
+Total assertions passed: 65
