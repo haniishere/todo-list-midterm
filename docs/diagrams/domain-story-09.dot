@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad=.15, nodesep=.35, ranksep=.3, labelloc=t, label="US09 | Edit task", fontname="DejaVu Sans", fontsize=18];
+ node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fa", color="#59708d"];
+ edge [fontname="DejaVu Sans", fontsize=11, color="#425975"];
+ subgraph cluster_main { label="Main path"; color="#aebfd1"; role [shape=oval, label="User"]; input [shape=note,label="Task ID and new details"]; check [label="2. Verify ownership, incomplete state, validation"]; output [shape=note,label="Updated Task"];
+ role -> input [label="1. Submit complete new details"]; input -> check; check -> output [label="3. Replace task atomically"];
+ }
+ subgraph cluster_alt { label="Alternative path"; color="#bf857b"; alt [fillcolor="#fff0ec",label="Missing/foreign, completed or invalid: reject unchanged"]; }
+ check -> alt [style=dashed, color="#a44839",label="else"]; guest [shape=note, fillcolor="#fff0ec", label="Guest: login required"]; role -> guest [style=dashed, label="if unauthenticated"];
+ }
