@@ -1,0 +1,16 @@
+digraph Repositories {
+rankdir=TB; label="UML class | repository interfaces and adapters"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+node [shape=record];
+UserR [label="{«interface» UserRepository|+ findByUsername(Username): Optional of User\l+ create(username, hash): User\l}"];
+ListR [label="{«interface» ListRepository|+ findById(id): Optional of TodoList\l+ findByOwner(ownerId): List of TodoList\l+ create(ownerId,name): TodoList\l+ delete(id): void\l}"];
+TaskR [label="{«interface» TaskRepository|+ findById(id): Optional of Task\l+ findByList(listId): List of Task\l+ create(listId,details): Task\l+ replace(task): Task\l+ delete(id): void\l}"];
+UserM [label="{InMemoryUserRepository|- users: Map of Long, User\l- nextId: long\l}"];
+ListM [label="{InMemoryListRepository|- lists: Map of Long, TodoList\l- nextId: long\l}"];
+TaskM [label="{InMemoryTaskRepository|- tasks: Map of Long, Task\l- nextId: long\l}"];
+AS [label="AccountService"]; LS [label="ListService"]; TS [label="TaskService"]; OR [label="OwnedRecords"];
+Ex [label="{DataAccessException|extends RuntimeException}"];
+AS -> UserR; LS -> ListR; LS -> TaskR; TS -> ListR; TS -> TaskR; OR -> ListR; OR -> TaskR;
+UserM -> UserR [style=dashed,arrowhead=empty]; ListM -> ListR [style=dashed,arrowhead=empty]; TaskM -> TaskR [style=dashed,arrowhead=empty];
+UserR -> Ex [style=dashed,label="throws"]; ListR -> Ex [style=dashed]; TaskR -> Ex [style=dashed];
+{rank=same; UserR; ListR; TaskR} {rank=same; UserM; ListM; TaskM}
+}

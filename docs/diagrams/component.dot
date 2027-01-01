@@ -1,0 +1,6 @@
+digraph Component { rankdir=TB; label="UML component | layered architecture"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+node [shape=component];
+cli [label="«component»\nCLI / ConsoleUi"]; app [label="«component»\nApplication\nAccount, List, Task services"]; dom [label="«component»\nDomain\nEntities and value objects"]; ports [label="«interface»\nRepository contracts"]; infra [label="«component»\nIn-memory adapters"]; root [label="«component»\nMain / composition root"];
+root -> cli [style=dashed,label="creates"]; root -> app [style=dashed,label="creates"]; root -> infra [style=dashed,label="creates and injects"];
+cli -> app [style=dashed,label="operation interfaces"]; app -> ports [style=dashed,label="depends on"]; app -> dom [style=dashed,label="uses"]; ports -> dom [style=dashed,label="types"]; infra -> ports [style=dashed,arrowhead=empty,label="realizes"]; infra -> dom [style=dashed,label="stores"];
+}

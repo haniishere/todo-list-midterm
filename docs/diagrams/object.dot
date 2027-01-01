@@ -1,0 +1,9 @@
+digraph Obj { rankdir=TB; label="UML object | snapshot after two tasks added"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+node [shape=record];
+u [label="{alice : User|id = 1\lusername = alice\lpasswordHash = [redacted]\l}"];
+l [label="{study : TodoList|id = 1\lownerId = 1\lname = Study\l}"];
+t1 [label="{essay1 : Task|id = 1\llistId = 1\ltitle = Essay\lpriority = HIGH\ldueDate = 2027-01-01\lcompleted = false\l}"];
+t2 [label="{essay2 : Task|id = 2\llistId = 1\ltitle = Essay\lpriority = MEDIUM\ldueDate = 2027-01-01\lcompleted = false\l}"];
+s [label="{session : Session|userId = 1\l}"];
+s -> u [label="authenticated user",arrowhead=none]; u -> l [arrowhead=none, label="owns"]; l -> t1 [arrowhead=none]; l -> t2 [arrowhead=none];
+}
