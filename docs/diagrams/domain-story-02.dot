@@ -6,5 +6,4 @@ digraph G {
  a1 [label="1. Submit credentials"]; a3 [label="3. Establish authenticated session"]; role -> a1 -> input -> check -> a3 -> output;
  }
  subgraph cluster_alt { label="Alternative paths"; color="#bf857b";  condition [label="A1. Failed condition",fillcolor="#fff0ec"]; alt [fillcolor="#fff0ec",label="Wrong credentials: reject; remain guest"]; condition -> alt [style=dashed, color="#a44839",label="A2"]; }
- {rank=same; role; condition;}
 }

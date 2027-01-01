@@ -6,5 +6,4 @@ digraph G {
  a1 [label="1. Select list ID"]; a3 [label="3. Display ID, title, priority, due date, status"]; role -> a1 -> input -> check -> a3 -> output;
  }
  subgraph cluster_alt { label="Alternative paths"; color="#bf857b"; guest [shape=note, fillcolor="#fff0ec", label="A0. Guest: login required"];  condition [label="A1. Failed condition",fillcolor="#fff0ec"]; alt [fillcolor="#fff0ec",label="Missing/foreign list: reject; empty: display\nmessage"]; condition -> alt [style=dashed, color="#a44839",label="A2"]; }
- {rank=same; role; condition;}
 }
