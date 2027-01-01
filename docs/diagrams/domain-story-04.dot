@@ -1,10 +1,10 @@
 digraph G {
- graph [rankdir=TB, bgcolor="white", pad=.15, nodesep=.35, ranksep=.3, labelloc=t, label="US04 | Create list", fontname="DejaVu Sans", fontsize=18];
+ graph [rankdir=TB, bgcolor="white", pad=.15, nodesep=.40, ranksep=.22, labelloc=t, label="US04 | Create list", fontname="DejaVu Sans", fontsize=18];
  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fa", color="#59708d"];
  edge [fontname="DejaVu Sans", fontsize=11, color="#425975"];
  subgraph cluster_main { label="Main path"; color="#aebfd1"; role [shape=oval, label="User"]; input [shape=note,label="List name"]; check [label="2. Validate length and uniqueness"]; output [shape=note,label="TodoList"];
- role -> input [label="1. Enter list name"]; input -> check; check -> output [label="3. Save list for owner"];
+ a1 [label="1. Enter list name"]; a3 [label="3. Save list for owner"]; role -> a1 -> input -> check -> a3 -> output;
  }
- subgraph cluster_alt { label="Alternative path"; color="#bf857b"; alt [fillcolor="#fff0ec",label="Invalid or duplicate name: reject unchanged"]; }
- check -> alt [style=dashed, color="#a44839",label="else"]; guest [shape=note, fillcolor="#fff0ec", label="Guest: login required"]; role -> guest [style=dashed, label="if unauthenticated"];
- }
+ subgraph cluster_alt { label="Alternative paths"; color="#bf857b"; guest [shape=note, fillcolor="#fff0ec", label="A0. Guest: login required"];  condition [label="A1. Failed condition",fillcolor="#fff0ec"]; alt [fillcolor="#fff0ec",label="Invalid or duplicate name: reject unchanged"]; condition -> alt [style=dashed, color="#a44839",label="A2"]; }
+ {rank=same; role; condition;}
+}
