@@ -1,0 +1,17 @@
+digraph Domain {
+rankdir=TB; label="UML class | domain model"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+node [shape=record];
+User [label="{User «entity»|+ id: long\l+ username: Username\l+ passwordHash: PasswordHash\l|+ User(id, username, hash)\l}"];
+TodoList [label="{TodoList «entity»|+ id: long\l+ ownerId: long\l+ name: ListName\l|+ TodoList(id, ownerId, name)\l}"];
+Task [label="{Task «entity»|+ id: long\l+ listId: long\l+ details: TaskDetails\l+ completed: boolean\l|+ edit(replacement): Task\l+ changeStatus(target): Task\l}"];
+Username [label="{Username «value object»|+ value: String\l|+ Username(value)\l}"];
+PasswordHash [label="{PasswordHash «value object»|+ value: String\l|+ create(password): PasswordHash\l+ matches(password): boolean\l}"];
+ListName [label="{ListName «value object»|+ value: String\l|+ ListName(value)\l}"];
+TaskDetails [label="{TaskDetails «value object»|+ title: String\l+ priority: Priority\l+ dueDate: LocalDate [0..1]\l|+ validateDeadline(clock): void\l}"];
+Priority [label="{Priority «enumeration»|LOW\lMEDIUM\lHIGH\l}"];
+User -> TodoList [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="owns"];
+TodoList -> Task [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="contains"];
+User -> Username [arrowhead=none, label="1"]; User -> PasswordHash [arrowhead=none, label="1"];
+TodoList -> ListName [arrowhead=none,label="1"]; Task -> TaskDetails [arrowhead=none,label="1"];
+TaskDetails -> Priority [arrowhead=none,label="1"];
+}

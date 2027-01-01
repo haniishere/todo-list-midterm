@@ -1,0 +1,7 @@
+digraph Activity { rankdir=TB; label="UML activity | edit task (US09)"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+node [shape=box, style="rounded,filled"];
+start [shape=circle,label="",width=.18,fillcolor="#263d55"]; end [shape=doublecircle,label="",width=.22,fillcolor="#263d55"];
+in [label="CLI: read ID and requested fields"]; auth [shape=diamond,label="Signed in?"]; own [shape=diamond,label="Owned task exists?"]; done [shape=diamond,label="Completed?"]; valid [shape=diamond,label="All proposed values valid?"];
+build [label="Construct new TaskDetails"]; save [label="Repository.replace(new Task)"]; ok [label="Show Task updated"]; login [label="Show Login required",fillcolor="#fff0ec"]; missing [label="Show item not found",fillcolor="#fff0ec"]; forbidden [label="Reject completed task",fillcolor="#fff0ec"]; bad [label="Show validation error",fillcolor="#fff0ec"]; unchanged [label="Data unchanged",fillcolor="#fff0ec"];
+start -> in -> auth; auth -> own [label="yes"]; auth -> login [label="no"]; own -> done [label="yes"]; own -> missing [label="no"]; done -> forbidden [label="yes"]; done -> build [label="no"]; build -> valid; valid -> save [label="yes"]; valid -> bad [label="no"]; save -> ok -> end; login -> unchanged; missing -> unchanged; forbidden -> unchanged; bad -> unchanged; unchanged -> end;
+}
