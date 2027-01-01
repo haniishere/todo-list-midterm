@@ -1,0 +1,22 @@
+digraph Services {
+rankdir=TB; label="UML class | application and CLI"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+node [shape=record];
+ConsoleUi [label="{ConsoleUi|- app: AppServices\l- in: Scanner\l- out: PrintWriter\l|+ run(): void\l}"];
+AppServices [label="{AppServices|+ accounts: AccountOperations\l+ lists: ListOperations\l+ tasks: TaskOperations\l}"];
+AO [label="{«interface» AccountOperations|+ register(name, password): void\l+ login(name, password): void\l+ logout(): void\l+ isSignedIn(): boolean\l}"];
+LO [label="{«interface» ListOperations|+ createList(name): TodoList\l+ viewLists(): List of ListSummary\l+ deleteList(id): void\l}"];
+TO [label="{«interface» TaskOperations|+ addTask(listId,title,priority,due): Task\l+ viewTasks(listId): List of Task\l+ editTask(id,title,priority,due,changeDue): Task\l+ changeStatus(id,completed): Task\l+ deleteTask(id,confirmed): boolean\l+ viewOverdue(): List of OverdueTask\l}"];
+AS [label="{AccountService|- users: UserRepository\l- session: Session\l|+ AccountService(users, session)\l}"];
+LS [label="{ListService|- lists: ListRepository\l- tasks: TaskRepository\l- session: Session\l- owned: OwnedRecords\l|+ ListService(lists,tasks,session)\l}"];
+TS [label="{TaskService|- lists: ListRepository\l- tasks: TaskRepository\l- session: Session\l- clock: Clock\l- owned: OwnedRecords\l|+ TaskService(lists,tasks,session,clock)\l}"];
+OR [label="{OwnedRecords|- session: Session\l- lists: ListRepository\l- tasks: TaskRepository\l|~ list(id): TodoList\l~ task(id): Task\l}"];
+Session [label="{Session|- userId: Long [0..1]\l|+ requireUser(): long\l+ requireGuest(): void\l+ signIn(id): void\l+ signOut(): void\l+ isSignedIn(): boolean\l}"];
+Summary [label="{ListSummary|+ id: long\l+ name: String\l+ remaining: long\l}"];
+Overdue [label="{OverdueTask|+ task: Task\l+ listName: String\l}"];
+ConsoleUi -> AppServices;
+AppServices -> AO; AppServices -> LO; AppServices -> TO;
+AS -> AO [style=dashed, arrowhead=empty]; LS -> LO [style=dashed, arrowhead=empty]; TS -> TO [style=dashed, arrowhead=empty];
+AS -> Session; LS -> Session; TS -> Session; LS -> OR; TS -> OR; OR -> Session;
+LO -> Summary [style=dashed]; TO -> Overdue [style=dashed];
+{rank=same; AO; LO; TO} {rank=same; AS; LS; TS}
+}

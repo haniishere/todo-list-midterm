@@ -1,0 +1,12 @@
+digraph Deployment { rankdir=TB; label="UML deployment | single local computer"; graph [bgcolor="white", pad=.18, nodesep=.42, ranksep=.55, fontname="DejaVu Sans", fontsize=20, labelloc=t]; node [fontname="DejaVu Sans", fontsize=10, color="#39536e", style=filled, fillcolor="#eef4fa"]; edge [fontname="DejaVu Sans", fontsize=9, color="#39536e"];
+subgraph cluster_machine { label="«device» Student computer"; color="#39536e"; style=rounded;
+ subgraph cluster_jvm { label="«execution environment» JVM 21"; color="#59708d"; style=rounded;
+  app [shape=note,label="«artifact» compiled Java classes\nMain + CLI + services + domain + adapters"];
+  heap [shape=box3d,label="«execution resource» RAM\nLinkedHashMap instances"];
+  app -> heap [label="read / write"];
+ }
+ terminal [shape=box3d,label="«execution environment» Terminal"];
+ terminal -> app [dir=both,label="stdin / stdout"];
+}
+person [shape=oval,label="User"]; person -> terminal [dir=both,label="keyboard / text"];
+}

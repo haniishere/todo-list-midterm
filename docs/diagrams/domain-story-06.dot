@@ -1,0 +1,9 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad=.15, nodesep=.40, ranksep=.22, labelloc=t, label="US06 | Delete list", fontname="DejaVu Sans", fontsize=18];
+ node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fa", color="#59708d"];
+ edge [fontname="DejaVu Sans", fontsize=11, color="#425975"];
+ subgraph cluster_main { label="Main path"; color="#aebfd1"; role [shape=oval, label="User"]; input [shape=note,label="List ID and tasks"]; check [label="2. Verify ownership and no tasks"]; output [shape=note,label="List removed"];
+ a1 [label="1. Select list ID"]; a3 [label="3. Remove empty list"]; role -> a1 -> input -> check -> a3 -> output;
+ }
+ subgraph cluster_alt { label="Alternative paths"; color="#bf857b"; guest [shape=note, fillcolor="#fff0ec", label="A0. Guest: login required"];  condition [label="A1. Failed condition",fillcolor="#fff0ec"]; alt [fillcolor="#fff0ec",label="Missing/foreign ID or any task: reject unchanged"]; condition -> alt [style=dashed, color="#a44839",label="A2"]; }
+}

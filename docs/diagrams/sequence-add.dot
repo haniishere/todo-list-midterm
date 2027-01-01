@@ -1,0 +1,19 @@
+digraph Sequence { graph [bgcolor="white",pad=.16,label="UML sequence | add task, successful scenario",labelloc=t,fontname="DejaVu Sans",fontsize=19]; node [fontname="DejaVu Sans",fontsize=12]; edge [fontname="DejaVu Sans",fontsize=11,color="#39536e"];
+h0 [shape=box,style=filled,fillcolor="#eef4fa",pos="0,0!",label="User"]; b0 [shape=point,width=.02,pos="0,-438!",label=""]; h0->b0 [style=dashed,arrowhead=none];
+h1 [shape=box,style=filled,fillcolor="#eef4fa",pos="178,0!",label="ConsoleUi"]; b1 [shape=point,width=.02,pos="178,-438!",label=""]; h1->b1 [style=dashed,arrowhead=none];
+h2 [shape=box,style=filled,fillcolor="#eef4fa",pos="370,0!",label="TaskService"]; b2 [shape=point,width=.02,pos="370,-438!",label=""]; h2->b2 [style=dashed,arrowhead=none];
+h3 [shape=box,style=filled,fillcolor="#eef4fa",pos="555,0!",label="OwnedRecords"]; b3 [shape=point,width=.02,pos="555,-438!",label=""]; h3->b3 [style=dashed,arrowhead=none];
+h4 [shape=box,style=filled,fillcolor="#eef4fa",pos="745,0!",label="ListRepository"]; b4 [shape=point,width=.02,pos="745,-438!",label=""]; h4->b4 [style=dashed,arrowhead=none];
+h5 [shape=box,style=filled,fillcolor="#eef4fa",pos="940,0!",label="TaskRepository"]; b5 [shape=point,width=.02,pos="940,-438!",label=""]; h5->b5 [style=dashed,arrowhead=none];
+p0a [shape=point,width=.01,pos="0,-39!",label=""]; p0b [shape=point,width=.01,pos="178,-39!",label=""]; p0a -> p0b [style=solid]; l0 [shape=plaintext,fontsize=10.5,pos="89.0,-28!",label="7: Add task / input"];
+p1a [shape=point,width=.01,pos="178,-76!",label=""]; p1b [shape=point,width=.01,pos="370,-76!",label=""]; p1a -> p1b [style=solid]; l1 [shape=plaintext,fontsize=10.5,pos="274.0,-65!",label="addTask(id,title,priority,due)"];
+p2a [shape=point,width=.01,pos="370,-113!",label=""]; p2b [shape=point,width=.01,pos="555,-113!",label=""]; p2a -> p2b [style=solid]; l2 [shape=plaintext,fontsize=10.5,pos="462.5,-102!",label="list(id)"];
+p3a [shape=point,width=.01,pos="555,-150!",label=""]; p3b [shape=point,width=.01,pos="745,-150!",label=""]; p3a -> p3b [style=solid]; l3 [shape=plaintext,fontsize=10.5,pos="650.0,-139!",label="findById(id)"];
+p4a [shape=point,width=.01,pos="745,-187!",label=""]; p4b [shape=point,width=.01,pos="555,-187!",label=""]; p4a -> p4b [style=dashed]; l4 [shape=plaintext,fontsize=10.5,pos="650.0,-176!",label="Optional of TodoList"];
+p5a [shape=point,width=.01,pos="555,-224!",label=""]; p5b [shape=point,width=.01,pos="370,-224!",label=""]; p5a -> p5b [style=dashed]; l5 [shape=plaintext,fontsize=10.5,pos="462.5,-213!",label="owned TodoList"];
+p6a [shape=point,width=.01,pos="370,-261!",label=""]; p6b [shape=point,width=.01,pos="515,-261!",label=""]; p6c [shape=point,width=.01,pos="515,-274!",label=""]; p6d [shape=point,width=.01,pos="370,-274!",label=""]; p6a -> p6b [arrowhead=none]; p6b->p6c [arrowhead=none]; p6c->p6d; l6 [shape=plaintext,fontsize=10.5,pos="443,-250!",label="validate details and deadline"];
+p7a [shape=point,width=.01,pos="370,-298!",label=""]; p7b [shape=point,width=.01,pos="940,-298!",label=""]; p7a -> p7b [style=solid]; l7 [shape=plaintext,fontsize=10.5,pos="655.0,-287!",label="create(id, details)"];
+p8a [shape=point,width=.01,pos="940,-335!",label=""]; p8b [shape=point,width=.01,pos="370,-335!",label=""]; p8a -> p8b [style=dashed]; l8 [shape=plaintext,fontsize=10.5,pos="655.0,-324!",label="new Task"];
+p9a [shape=point,width=.01,pos="370,-372!",label=""]; p9b [shape=point,width=.01,pos="178,-372!",label=""]; p9a -> p9b [style=dashed]; l9 [shape=plaintext,fontsize=10.5,pos="274.0,-361!",label="Task"];
+p10a [shape=point,width=.01,pos="178,-409!",label=""]; p10b [shape=point,width=.01,pos="0,-409!",label=""]; p10a -> p10b [style=dashed]; l10 [shape=plaintext,fontsize=10.5,pos="89.0,-398!",label="Task created: ID"];
+}
