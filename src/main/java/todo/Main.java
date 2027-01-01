@@ -2,15 +2,20 @@ package todo;
 
 import todo.application.*;
 import todo.cli.ConsoleUi;
-import todo.infra.MemoryStore;
+import todo.infra.*;
+import todo.application.repository.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 
 public final class Main {
     public static AppServices create(Clock clock) {
-        InitialService service = new InitialService(new MemoryStore(), new Session(), clock);
-        return new AppServices(service, service, service);
+        Session session = new Session();
+        UserRepository users = new InMemoryUserRepository();
+        ListRepository lists = new InMemoryListRepository();
+        TaskRepository tasks = new InMemoryTaskRepository();
+        return new AppServices(new AccountService(users, session), new ListService(lists, tasks, session),
+                new TaskService(lists, tasks, session, clock));
     }
     public static void main(String[] args) {
         new ConsoleUi(create(Clock.systemDefaultZone()), 
